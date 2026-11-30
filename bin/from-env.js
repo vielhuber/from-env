@@ -3,7 +3,7 @@ let env_file = '.env';
 if (process.env.FROM_ENV) {
     env_file = process.env.FROM_ENV;
 }
-const spawn = require('cross-spawn'),
+const { spawnSync } = require('cross-spawn'),
     exit = require('exit');
 
 require('dotenv').config({ path: require('find-config')(env_file), quiet: true });
@@ -36,5 +36,5 @@ args.forEach((args__value, args__key) => {
 });
 
 const command = args.shift(),
-    proc = spawn.sync(command, args, { stdio: 'inherit' });
+    proc = spawnSync(command, args, { stdio: 'inherit' });
 exit(proc.status);
